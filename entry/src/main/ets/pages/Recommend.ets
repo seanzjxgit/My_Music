@@ -28,7 +28,6 @@ export struct Recommend {
     'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/banner5.png'
   ]
 
-  //每日推荐数据
   dailyRecommend: recommendDailyType[] = [
     {
       img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/recommend1.png',
@@ -39,43 +38,52 @@ export struct Recommend {
     },
     {
       img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/recommend2.png',
-      title: '私人漫游 | 今天从《降临》 | 私人雷达',
+      title: '从 [Nothing on Me] 开启无限漫游',
       type: '私人漫游',
-      top: '#61464F',
-      bottom: '#382e2f'
+      top: '#382e2f',
+      bottom: '#a37862'
     },
     {
       img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/recommend3.png',
-      title: '从《刚好遇见你》开启漫游',
+      title: '每日推荐 | 今天从《不得不爱》听起 | 私人雷达',
       type: '华语流行',
-      top: '#613519',
-      bottom: '#382e2f'
+      top: '#a37862',
+      bottom: '#174847'
     },
     {
       img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/recommend4.png',
       title: '每日推荐 | 今天从《不得不爱》听起 | 私人雷达',
-      type: '每日推荐',
-      top: '#382e2f',
-      bottom: '#382e2f'
+      type: '私人雷达',
+      top: '#174847',
+      bottom: '#174847'
     }
   ]
-
-  //推荐歌单数据
+  // 推荐歌单数据
   recommendList: recommendListType[] = [
     {
-      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/recommend4.png',
-      title: '每日推荐 | 今天从《不得不爱》听起',
-      count: '789.7万'
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/list1.jpg',
+      title: '每日推荐 | 今天从《不得不爱》听起 | 私人雷达',
+      count: '270.9万'
     },
     {
-      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/recommend3.png',
-      title: '每日推荐 | 今天从《不得不爱》听起',
-      count: '279.5万'
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/list2.jpg',
+      title: 'Yasuo和更多好听的 | 华语私人雷达 | 回忆8090',
+      count: '476.1万'
     },
     {
-      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/recommend2.png',
-      title: '每日推荐 | 今天从《不得不爱》听起',
-      count: '435.3万'
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/list3.jpg',
+      title: 'Trap Remix丨当欧美热单遇上毒性低音',
+      count: '186.3万'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/list4.jpg',
+      title: '满级人类进化之路必备BGM | 根本停不下来',
+      count: '186.3万'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/list5.jpg',
+      title: '认真去聆听这个世界的每一分每一秒 (强烈推荐)',
+      count: '362.8万'
     }
   ]
 
@@ -91,7 +99,7 @@ export struct Recommend {
         .fillColor('#fff')
     }
     .width('100%')
-    .height(40)
+    .height(30)
   }
 
   build() {
@@ -183,7 +191,7 @@ export struct Recommend {
                 .fontSize(14)
                 .width('100%')
                 .padding(5)
-                .maxLines(1)
+                .maxLines(2)
                 .textOverflow({overflow: TextOverflow.Ellipsis})
             }
               .width('30%')
