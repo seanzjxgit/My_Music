@@ -1,3 +1,5 @@
+import { SongItemType } from "./music"
+
 @ObservedV2
 export class GlobalMusic {
   @Trace img: string =""
@@ -7,6 +9,8 @@ export class GlobalMusic {
   @Trace time: number = 0
   @Trace duration: number = 0
 
-
+  //歌单列表
+  @Trace playIndex: number = 0 //当前播放的索引
+  @Trace playList: SongItemType[] = [] //播放列表
 
 }

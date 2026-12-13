@@ -30,9 +30,41 @@ class AvPlayerManager {
     })
   }
 
+  // singPlay (song: SongItemType) {
+  //   this.player!.url = song.url
+  //   this.currentSong.img = song.img
+  // }
+
   singPlay (song: SongItemType) {
-    this.player!.url = song.url
-    this.currentSong.img = song.img
+    const inList = this.currentSong.playList.some(item => item.id === song.id)
+    if (inList) {
+      //在列表里面
+      if(this.currentSong.url === song.url) {
+        this.player?.play()
+      } else {
+        this.currentSong.playIndex = this.currentSong.playList.findIndex(item => item.id === song.id)
+
+        // 切歌
+        this.changeSong()
+      }
+    } else {
+      this.currentSong.playList.unshift(song)
+      this.currentSong.playIndex = 0
+      // 切歌
+      this.changeSong()
+    }
+  }
+
+  async changeSong() {
+    await this.player?.reset()
+
+    this.currentSong.duration = 0
+    this.currentSong.time = 0
+    this.currentSong.img = this.currentSong.playList[this.currentSong.playIndex].img
+    this.currentSong.name = this.currentSong.playList[this.currentSong.playIndex].name
+    this.currentSong.author = this.currentSong.playList[this.currentSong.playIndex].author
+    this.currentSong.url = this.currentSong.playList[this.currentSong.playIndex].url
+    this.player!.url = this.currentSong.url
   }
 
   seekPlay(value: number){
