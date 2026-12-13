@@ -13,4 +13,7 @@ export class GlobalMusic {
   @Trace playIndex: number = 0 //当前播放的索引
   @Trace playList: SongItemType[] = [] //播放列表
 
+  //播放和暂停
+  @Trace isPlay: boolean = false
+
 }

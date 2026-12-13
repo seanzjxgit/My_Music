@@ -18,6 +18,7 @@ class AvPlayerManager {
         this.player?.prepare()
       } else if (state === 'prepared') {
         this.player?.play()
+        this.currentSong.isPlay = true
       }
     })
 
@@ -41,6 +42,7 @@ class AvPlayerManager {
       //在列表里面
       if(this.currentSong.url === song.url) {
         this.player?.play()
+        this.currentSong.isPlay = true
       } else {
         this.currentSong.playIndex = this.currentSong.playList.findIndex(item => item.id === song.id)
 
@@ -69,6 +71,11 @@ class AvPlayerManager {
 
   seekPlay(value: number){
     this.player?.seek(value)
+  }
+
+  paused () {
+    this.player?.pause()
+    this.currentSong.isPlay = false
   }
 }
 
