@@ -6,6 +6,13 @@ interface recommendDailyType {
   bottom: string //简介背景色
 }
 
+
+interface recommendListType {
+  img: string
+  title: string
+  count: string
+}
+
 @Component
 //导出  别的组件才能导入使用
 export struct Recommend {
@@ -14,18 +21,18 @@ export struct Recommend {
    * https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/declare-permissions
    * */
   swiperList: string[] = [
-    "http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/banner1.png",
-    "http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/banner2.png",
-    "http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/banner3.png",
-    "http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/banner4.png",
-    "http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/banner5.png",
+    'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/banner1.png',
+    'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/banner2.png',
+    'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/banner3.png',
+    'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/banner4.png',
+    'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/banner5.png'
   ]
 
   //每日推荐数据
   dailyRecommend: recommendDailyType[] = [
     {
       img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/recommend1.png',
-      title: '每日推荐 | 今天从《不得不爱听起》 | 私人雷达',
+      title: '每日推荐 | 今天从《不得不爱》听起 | 私人雷达',
       type: '每日推荐',
       top: '#660000',
       bottom: '#382e2f'
@@ -46,10 +53,29 @@ export struct Recommend {
     },
     {
       img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/recommend4.png',
-      title: '每日推荐 | 今天从《不得不爱听起》 | 私人雷达',
+      title: '每日推荐 | 今天从《不得不爱》听起 | 私人雷达',
       type: '每日推荐',
       top: '#382e2f',
       bottom: '#382e2f'
+    }
+  ]
+
+  //推荐歌单数据
+  recommendList: recommendListType[] = [
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/recommend4.png',
+      title: '每日推荐 | 今天从《不得不爱》听起',
+      count: '789.7万'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/recommend3.png',
+      title: '每日推荐 | 今天从《不得不爱》听起',
+      count: '279.5万'
+    },
+    {
+      img: 'http://yjy-teach-oss.oss-cn-beijing.aliyuncs.com/HeimaCloudMusic/recommend2.png',
+      title: '每日推荐 | 今天从《不得不爱》听起',
+      count: '435.3万'
     }
   ]
 
@@ -133,7 +159,41 @@ export struct Recommend {
         })
       }
       .listDirection(Axis.Horizontal)
-
+      .height(230)
+      .scrollBar(BarState.Off)
+      //推荐歌单
+      this.titleBuilder('推荐歌单')
+      List() {
+        ForEach(this.recommendList,(item: recommendListType) => {
+          ListItem() {
+            Column() {
+              Stack({alignContent: Alignment.TopStart}) {
+                Image(item.img)
+                  .width('100%')
+                  .height(100)
+                  .border({radius: 8})
+                Text(item.count)
+                  .fontColor('#fff')
+                  .fontSize(12)
+                  .fontWeight(700)
+                  .margin(5)
+              }
+              Text(item.title)
+                .fontColor('#fff')
+                .fontSize(14)
+                .width('100%')
+                .padding(5)
+                .maxLines(1)
+                .textOverflow({overflow: TextOverflow.Ellipsis})
+            }
+              .width('30%')
+              // .height(200)
+              // .backgroundColor(Color.Pink)
+              .margin({right: 10})
+          }
+        })
+      }
+        .listDirection(Axis.Horizontal)
     }
       .width('100%')
       .height('100%')
