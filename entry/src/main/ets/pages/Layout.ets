@@ -1,3 +1,8 @@
+import { Find } from "./Find"
+import { Mine } from "./Mine"
+import { Moment } from "./Moment"
+import { Recommend } from "./Recommend"
+
 interface TabClass {
   text: string
   icon: ResourceStr
@@ -11,8 +16,10 @@ export function LayoutBuilder() {
 
 
 
-@Component
+@ComponentV2
 struct Layout {
+  @Local currentIndex: number = 0
+
   pathStack: NavPathStack = new NavPathStack()
   tabData: TabClass[] = [
     {text: '推荐',icon: $r('app.media.ic_recommend')},
@@ -21,14 +28,14 @@ struct Layout {
     {text: '我的',icon: $r('app.media.ic_mine')}
   ]
 
-  @Builder tabBuilder (item: TabClass) {
+  @Builder tabBuilder (item: TabClass, index: number) {
       Column({ space: 5}) {
         Image(item.icon)
           .width(24)
-          .fillColor('#63AAAA')
+          .fillColor(this.currentIndex === index ? '#E85A88' : '#63AAAA')
         Text(item.text)
           .fontSize(14)
-          .fontColor('#63AAAA')
+          .fontColor(this.currentIndex === index ? '#E85A88' : '#63AAAA')
       }
   }
 
@@ -37,14 +44,25 @@ struct Layout {
       Tabs({ barPosition: BarPosition.End}) {
         ForEach(this.tabData, (item: TabClass, index: number) => {
           TabContent() {
-            Text('内容')
+            if (this.currentIndex === 0) {
+              Recommend()
+            } else if (this.currentIndex === 1) {
+              Find()
+            } else if (this.currentIndex === 2) {
+              Moment()
+            } else if (this.currentIndex === 3) {
+              Mine()
+            }
           }
-          .tabBar(this.tabBuilder(item))  // 自定义导航栏  + @Builder
+          .tabBar(this.tabBuilder(item, index))  // 自定义导航栏  + @Builder
           .backgroundColor('#131215')
           .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.TOP,SafeAreaEdge.BOTTOM])
         })
       }
       .backgroundColor('#3B3F42')
+      .onChange((index: number) => {
+        this.currentIndex = index
+      })
       .expandSafeArea([SafeAreaType.SYSTEM],[SafeAreaEdge.TOP,SafeAreaEdge.BOTTOM])
     }
     // .title('布局页')
