@@ -77,6 +77,22 @@ class AvPlayerManager {
     this.player?.pause()
     this.currentSong.isPlay = false
   }
+
+  prevPlay () {
+    this.currentSong.playIndex--
+    if (this.currentSong.playIndex < 0) {
+      this.currentSong.playIndex = this.currentSong.playList.length - 1
+    }
+    this.singPlay(this.currentSong.playList[this.currentSong.playIndex])
+  }
+
+  nextPlay () {
+    this.currentSong.playIndex--
+    if (this.currentSong.playIndex >= this.currentSong.playList.length) {
+      this.currentSong.playIndex =  0
+    }
+    this.singPlay(this.currentSong.playList[this.currentSong.playIndex])
+  }
 }
 
 
