@@ -19,6 +19,8 @@ class AvPlayerManager {
       } else if (state === 'prepared') {
         this.player?.play()
         this.currentSong.isPlay = true
+      }  else if (state === 'completed'){
+        this.nextPlay(true)
       }
     })
 
@@ -79,19 +81,56 @@ class AvPlayerManager {
   }
 
   prevPlay () {
-    this.currentSong.playIndex--
-    if (this.currentSong.playIndex < 0) {
-      this.currentSong.playIndex = this.currentSong.playList.length - 1
+    if (this.currentSong.playMode === 'random') {
+      //随机
+      this.currentSong.playIndex = Math.floor(Math.random() * this.currentSong.playList.length)
+    } else {
+      this.currentSong.playIndex--
+      if (this.currentSong.playIndex < 0) {
+        this.currentSong.playIndex = this.currentSong.playList.length - 1
+      }
     }
     this.singPlay(this.currentSong.playList[this.currentSong.playIndex])
   }
 
-  nextPlay () {
-    this.currentSong.playIndex--
-    if (this.currentSong.playIndex >= this.currentSong.playList.length) {
-      this.currentSong.playIndex =  0
+  //下一首
+  nextPlay (autoNextPlay?: boolean) {
+    if (this.currentSong.playMode === 'repeat' && autoNextPlay) {
+      //真的重复
+      this.currentSong.playIndex = this.currentSong.playIndex
+    } else if (this.currentSong.playMode === 'random') {
+      //随机
+      this.currentSong.playIndex = Math.floor(Math.random() * this.currentSong.playList.length)
+    } else {
+      // 列表
+      this.currentSong.playIndex++
+      if (this.currentSong.playIndex >= this.currentSong.playList.length) {
+        this.currentSong.playIndex =  0
+      }
     }
+
     this.singPlay(this.currentSong.playList[this.currentSong.playIndex])
+  }
+
+  removeSong (index: number) {
+    if (index === this.currentSong.playIndex) {
+      if (this.currentSong.playList.length > 1) {
+        this.currentSong.playList.splice(index, 1)
+        if (this.currentSong.playIndex >= this.currentSong.playList.length) {
+          this.currentSong.playIndex = 0
+        }
+        this.singPlay(this.currentSong.playList[this.currentSong.playIndex])
+      } else {
+        this.player?.reset()
+        this.currentSong.reset()
+      }
+    } else {
+      if(index < this.currentSong.playIndex) {
+        this.currentSong.playIndex--
+      }
+
+      this.currentSong.playList.splice(index,1)
+    }
   }
 }
 

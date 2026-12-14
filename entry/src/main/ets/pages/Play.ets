@@ -144,7 +144,11 @@ struct Play {
       .width(80)
       .height('100%')
       .type(ButtonType.Normal)
-
+      .onClick(() => {
+        playerManager.removeSong(index)
+        //返回前一页
+        this.pathStack.pop()
+      })
   }
 
   number2time(number: number) {
@@ -313,9 +317,29 @@ struct Play {
                 .padding(24)
                 // 切换
                 Row() {
-                  Image($r('app.media.ic_auto'))
-                    .fillColor(Color.White)
-                    .width(30)
+                  if (this.playState.playMode === 'auto') {
+                    Image($r('app.media.ic_auto'))
+                      .fillColor(Color.White)
+                      .width(30)
+                      .onClick(() => {
+                        this.playState.playMode = 'random'
+                      })
+                  } else if (this.playState.playMode === 'random') {
+                    Image($r('app.media.ic_random'))
+                      .fillColor(Color.White)
+                      .width(30)
+                      .onClick(() => {
+                        this.playState.playMode = 'repeat'
+                      })
+                  } else if (this.playState.playMode === 'repeat') {
+                    Image($r('app.media.ic_repeat'))
+                      .fillColor(Color.White)
+                      .width(30)
+                      .onClick(() => {
+                        this.playState.playMode = 'auto'
+                      })
+                  }
+
 
                   Image($r("app.media.ic_prev"))
                     .fillColor(Color.White)
@@ -388,7 +412,8 @@ struct Play {
               .justifyContent(FlexAlign.Center)
 
               Row({ space: 8 }) {
-                Text(`播放列表 (0)`)
+                // 模板字符串
+                Text(`播放列表 (${ this.playState.playList.length })`)
                   .fontColor(Color.White)
                   .fontSize(14)
               }
@@ -418,7 +443,7 @@ struct Play {
 
             // 播放列表
             List() {
-              ForEach(this.songs, (item: SongItemType, index: number) => {
+              ForEach(this.playState.playList, (item: SongItemType, index: number) => {
                 ListItem() {
                   Row() {
                     Row() {
@@ -452,6 +477,9 @@ struct Play {
                       .fillColor(Color.Gray)
                   }
                   .alignItems(VerticalAlign.Center)
+                  .onClick(() => {
+                    playerManager.singPlay(item)
+                  })
                 }
                 .swipeAction({
                   end: this.deleteButton(index)

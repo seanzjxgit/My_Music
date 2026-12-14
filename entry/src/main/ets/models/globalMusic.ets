@@ -16,4 +16,21 @@ export class GlobalMusic {
   //播放和暂停
   @Trace isPlay: boolean = false
 
+  //播放模式
+  @Trace playMode: 'auto' | 'random' | 'repeat' = 'auto'
+
+  //重置数据
+  reset () {
+    this.img = ''
+    this.name = ''
+    this.author = ''
+    this.url = ''
+    this.time = 0
+    this.duration = 0
+    this.playIndex = 0
+    this.playList = []
+    this.isPlay = false
+    this.playMode = 'auto'
+  }
+
 }
