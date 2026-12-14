@@ -2,6 +2,7 @@ import { AbilityConstant, ConfigurationConstant, UIAbility, Want } from '@kit.Ab
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
 import { playerManager } from '../utils/AvPlayerManager';
+import { sessionManager } from '../utils/AvSessionManager';
 
 const DOMAIN = 0x0000;
 
@@ -18,6 +19,7 @@ export default class EntryAbility extends UIAbility {
     // Main window is created, set main page for this ability
     //准备播放器
     playerManager.init()
+    sessionManager.init(this.context)
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageCreate');
 
     windowStage.loadContent('pages/Index', (err) => {
@@ -37,6 +39,9 @@ export default class EntryAbility extends UIAbility {
 
   onWindowStageDestroy(): void {
     // Main window is destroyed, release UI related resources
+    //注销会话
+    sessionManager.destroy()
+    playerManager.release()
     hilog.info(DOMAIN, 'testTag', '%{public}s', 'Ability onWindowStageDestroy');
   }
 

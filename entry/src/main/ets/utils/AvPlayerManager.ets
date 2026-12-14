@@ -2,6 +2,7 @@ import { media } from '@kit.MediaKit'
 import { GlobalMusic } from '../models/globalMusic'
 import { SongItemType } from '../models/music'
 import { AppStorageV2 } from '@kit.ArkUI'
+import { sessionManager } from './AvSessionManager'
 
 class AvPlayerManager {
   player: media.AVPlayer | null = null
@@ -19,17 +20,21 @@ class AvPlayerManager {
       } else if (state === 'prepared') {
         this.player?.play()
         this.currentSong.isPlay = true
-      }  else if (state === 'completed'){
+      } else if (state === 'completed') {
         this.nextPlay(true)
+      } else if (state === 'released') {
+        this.currentSong.reset()
       }
     })
 
     //时间变化
     this.player.on('durationUpdate', (duration) => {
       this.currentSong.duration = duration
+      sessionManager.setAVMetadata(this.currentSong.playList[this.currentSong.playIndex])
     })
     this.player.on('timeUpdate', (time) => {
       this.currentSong.time = time
+      sessionManager.setAVPlayBackState()
     })
   }
 
@@ -39,6 +44,9 @@ class AvPlayerManager {
   // }
 
   singPlay (song: SongItemType) {
+    //申请长时任务
+    sessionManager.startBackgroundTask()
+    sessionManager.setAVPlayBackState()
     const inList = this.currentSong.playList.some(item => item.id === song.id)
     if (inList) {
       //在列表里面
@@ -61,7 +69,6 @@ class AvPlayerManager {
 
   async changeSong() {
     await this.player?.reset()
-
     this.currentSong.duration = 0
     this.currentSong.time = 0
     this.currentSong.img = this.currentSong.playList[this.currentSong.playIndex].img
@@ -78,6 +85,7 @@ class AvPlayerManager {
   paused () {
     this.player?.pause()
     this.currentSong.isPlay = false
+    sessionManager.setAVPlayBackState()
   }
 
   prevPlay () {
@@ -131,6 +139,12 @@ class AvPlayerManager {
 
       this.currentSong.playList.splice(index,1)
     }
+  }
+
+
+  //释放播放器
+  async release () {
+    await this.player?.release()
   }
 }
 
